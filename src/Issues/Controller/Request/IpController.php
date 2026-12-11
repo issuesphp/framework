@@ -23,6 +23,27 @@ class IpController
 
   }
 
+    public function outputArray($result)
+   {   
+
+     print_r($result);
+
+  }
+
+    public function outputDump($result)
+   {   
+
+     var_dump($result);
+
+  }
+
+   public function json($result)
+   {   
+
+     echo json_encode($result); 
+
+  }
+
   // public function view($fileName,array $params = null)
   public function view($fileName, $params = null)
   {
