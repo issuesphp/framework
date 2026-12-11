@@ -4,7 +4,7 @@
 
 > **Note:** This repository contains the core code of the IssuesPHP framework. If you want to build an application using IssuesPHP, visit the main [IssuesPHP repository](hhttps://github.com/issuesphp/issuesphp).
 
-**A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration.**
+**A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration - Made in Venezuela**
 
 <p align="center">
 <a href="https://github.com/issuesphp/framework/actions"><img src="https://github.com/laravel/framework/actions/workflows/tests.yml/badge.svg" alt="Build Status"></a>
