@@ -9,11 +9,11 @@
 	"authors": [
 		{
 			"name": "jonathan castro",
-			"email": "contact@issuesphpframework.online"
+			"email": "desarrolladorjonathan@hotmail.com"
 		}
 	],
 	 "support": {        
-        "source": "https://forum.issuesphpframework.online/"
+        "source": "https://issuesphp.blogspot.com/p/issuesphp.html"
     },
 	"require": {
 		 "php": "^8.3"
