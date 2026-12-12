@@ -102,7 +102,8 @@ class Route
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
 
 
-				echo $result;		
+				echo $result;
+				exit;		
 				break;					
 			}
 
@@ -126,7 +127,8 @@ class Route
 
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
 
-				echo $result;	
+				echo $result;
+				exit;	
 				break;					
 			}
 
@@ -143,7 +145,8 @@ class Route
 
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
 
-				echo $result;	
+				echo $result;
+				exit;	
 				break;					
 			}
 
@@ -159,7 +162,9 @@ class Route
 				case 1 :
 
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
-				echo $result;	
+				echo $result;
+
+				exit;	
 				break;					
 			}
 
@@ -227,7 +232,8 @@ class Route
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
 
 
-				echo $result;		
+				echo $result;
+				exit;		
 				break;					
 			}
 
@@ -251,7 +257,8 @@ class Route
 
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
 
-				echo $result;	
+				echo $result;
+				exit;	
 				break;					
 			}
 
@@ -268,7 +275,8 @@ class Route
 
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
 
-				echo $result;	
+				echo $result;
+				exit;	
 				break;					
 			}
 
@@ -284,7 +292,8 @@ class Route
 				case 1 :
 
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
-				echo $result;	
+				echo $result;
+				exit;	
 				break;					
 			}
 
@@ -358,52 +367,61 @@ class Route
 
 		}
 
-			if (AppBase::APP_DEBUG == 1) {
+		if (AppBase::APP_DEBUG == 1) {
 
 
-				header("HTTP/1.1 404 Not Found");
+			header("HTTP/1.1 404 Not Found");
 
 			// $result = shell_exec('php resources/views/errors/error_404'.'.php');
 
 			// echo $result;
 
-			}
-
-
-
 		}
 
-		public static function init() {
 
-			$result = shell_exec('php app/Http/Displays/welcome/index.php');
-
-			echo $result;
-
-
-		}
-
-		public static function test() {	
-
-			echo "test";
-
-
-		}
-
-		public static function otro2() {	
-
-			echo "test2";
-
-
-		}
-
-		public function test2() {	
-
-			echo "test2";
-
-
-		}
 
 	}
+
+	public static function init() {
+
+		$result = shell_exec('php app/Http/Displays/welcome/index.php');
+
+		echo $result;
+
+
+	}
+
+	public static function initApi() {
+
+		$result = shell_exec('php app/Http/Displays/welcome/api.php');
+
+		echo $result;
+
+
+	}
+
+	public static function test() {	
+
+		echo "test";
+
+
+	}
+
+	public static function otro2() {	
+
+		echo "test2";
+
+
+	}
+
+	public function test2() {	
+
+		echo "test2";
+
+
+	}
+
+}
 
 
 
