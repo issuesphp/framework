@@ -69,6 +69,21 @@ class Route
 
 		// exit;
 
+		// header("HTTP/1.1 201 Created");
+
+		// echo http_response_code(201);
+
+		// exit;
+
+		if ($_SERVER["REQUEST_METHOD"] !== "GET") {
+
+			header("HTTP/1.1 405 Method Not Allowed");
+
+			echo "Method Not Allowed";
+
+			exit;
+		}
+
 
 
 	// if ($routeNumber = 3 && $urlEnd == $segmentGet) {
@@ -329,6 +344,17 @@ class Route
 
 		// print_r($param1);
 		// exit;
+
+		if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+
+			header("HTTP/1.1 405 Method Not Allowed");
+
+			echo "Method Not Allowed";
+
+			exit;
+		}
+
+		header("HTTP/1.1 201 Created");
 
 
 		if ($urlEnd == $segmentGet) {
