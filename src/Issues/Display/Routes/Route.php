@@ -432,6 +432,150 @@ class Route
 
 	}
 
+	public static function delete($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+
+		$display = self::deleteDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
+		
+
+	}
+
+	public static function deleteDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+
+		
+
+	// if ($routeNumber = 3 && $urlEnd == $segmentGet) {
+		if ($urlEnd == $segmentGet) {
+		// if ($mmethodName == $urlEnd && $urlEnd == $segmentGet) {
+
+			if ($_SERVER["REQUEST_METHOD"] !== "DELETE") {
+
+				header("HTTP/1.1 405 Method Not Allowed");
+
+				echo "Method Not Allowed";
+
+				exit;
+			}
+
+			header("HTTP/1.1 204 No Content");
+
+			$mayusfirstLetter = ucfirst($ccontrollerName);
+
+
+			$controllerFile = 'app/Http/Controllers/'.$mayusfirstLetter.'Controller'.'.php';
+
+			$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
+				// case 0:			
+				// echo "falso 3 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$params = array(
+					"param1" => $param1,
+					"param2" => $param2,
+					"param3" => $param3          
+				);
+
+				$data = json_encode($params);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+
+
+				echo $result;
+				exit;		
+				break;					
+			}
+
+			//end 3 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null) {
+				// case 0:			
+				// echo "falso 2 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$params = array(
+					"param1" => $param1,
+					"param2" => $param2       
+				);
+
+				$data = json_encode($params);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+
+				echo $result;
+				exit;	
+				break;					
+			}
+
+			//end 2 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+				// case 0:			
+				// echo "falso 1 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
+
+				echo $result;
+				exit;	
+				break;					
+			}
+
+			//end 1 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile)) {
+				// case 0:			
+				// echo "falso 0 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
+				echo $result;
+
+				exit;	
+				break;					
+			}
+
+		// end segnment
+		}
+
+
+		// $result = shell_exec('php resources/views/errors/error_404'.$fileName.'.php');
+
+		if (AppBase::APP_DEBUG == 1) {
+			
+
+			header("HTTP/1.1 404 Not Found");
+
+			// $result = shell_exec('php resources/views/errors/error_404'.'.php');
+
+			// echo $result;
+
+		}
+
+		// $result = shell_exec('php resources/views/errors/error_404'.'.php');
+
+		// echo $result;	
+
+		// header("HTTP/1.1 404 Not Found");	 
+
+	}
+
 	public static function init() {
 
 		$result = shell_exec('php app/Http/Displays/welcome/index.php');
