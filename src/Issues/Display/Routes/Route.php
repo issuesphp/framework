@@ -75,20 +75,29 @@ class Route
 
 		// exit;
 
-		if ($_SERVER["REQUEST_METHOD"] !== "GET") {
+		// if ($_SERVER["REQUEST_METHOD"] !== "GET") {
 
-			header("HTTP/1.1 405 Method Not Allowed");
+		// 	header("HTTP/1.1 405 Method Not Allowed");
 
-			echo "Method Not Allowed";
+		// 	echo "Method Not Allowed";
 
-			exit;
-		}
+		// 	exit;
+		// }
 
 
 
 	// if ($routeNumber = 3 && $urlEnd == $segmentGet) {
 		if ($urlEnd == $segmentGet) {
 		// if ($mmethodName == $urlEnd && $urlEnd == $segmentGet) {
+
+			if ($_SERVER["REQUEST_METHOD"] !== "GET") {
+
+				header("HTTP/1.1 405 Method Not Allowed");
+
+				echo "Method Not Allowed";
+
+				exit;
+			}
 
 			$mayusfirstLetter = ucfirst($ccontrollerName);
 
@@ -343,21 +352,34 @@ class Route
 		// print_r($segmentGet);
 
 		// print_r($param1);
+
+		// echo "aqui";
 		// exit;
 
-		if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+		// if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
-			header("HTTP/1.1 405 Method Not Allowed");
+		// 	header("HTTP/1.1 405 Method Not Allowed");
 
-			echo "Method Not Allowed";
+		// 	echo "Method Not Allowed";
 
-			exit;
-		}
+		// 	exit;
+		// }
 
-		header("HTTP/1.1 201 Created");
+		// header("HTTP/1.1 201 Created");
 
 
 		if ($urlEnd == $segmentGet) {
+
+			if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+
+				header("HTTP/1.1 405 Method Not Allowed");
+
+				echo "Method Not Allowed";
+
+				exit;
+			}
+
+			header("HTTP/1.1 201 Created");
 
 
 
@@ -382,6 +404,8 @@ class Route
 				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
 
 				echo $result;
+
+				exit;
 			// return $result; 	
 
 			}
