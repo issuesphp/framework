@@ -121,3 +121,10 @@ Want to improve **IssuesPHP** or report a bug?
 ## 📄 License
 
 Distributed under the [MIT](LICENSE) License. See `LICENSE` for more information.
+
+- Follow the IssuesPHP Framework:
+- YouTube: **[youtube.com/@joncastdev](https://youtube.com/@issuesphp)** — Videos every week
+- Twitch: **[twitch.tv/joncastdev](https://twitch.tv/issuesphpframework)** — Live coding on Mondays, Wednesdays, and Fridays at 9PM UTC
+- LinkedIn: **[linkedin.com/in/joncastdev](https://www.linkedin.com/company/issuesphp)**
+- Instagram: **[instagram.com/joncastdev](https://www.instagram.com/joncastdev)**
+- Tiktok: **[tiktok.com/@joncastdev](https://www.tiktok.com/@issuesphp)**
