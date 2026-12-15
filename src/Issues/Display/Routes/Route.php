@@ -432,6 +432,99 @@ class Route
 
 	}
 
+	public static function put($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {		
+
+
+		if ($urlEnd == $segmentGet) {
+
+			if ($_SERVER["REQUEST_METHOD"] !== "PUT") {
+
+				header("HTTP/1.1 405 Method Not Allowed");
+
+				echo "Method Not Allowed";
+
+				exit;
+			}
+
+			header("HTTP/1.1 204 No Content");
+
+
+
+			$mayusfirstLetter = ucfirst($ccontrollerName);
+
+
+			$controllerFile = 'app/Http/Controllers/'.$mayusfirstLetter.'Controller'.'.php';
+
+
+
+			$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';
+
+			if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null) {
+
+			// echo "aqui";
+
+				// $param = escapeshellarg($param1);
+
+				
+
+				$params = array(
+					"param1" => $param1,
+					"param2" => $param2					        
+				);
+
+				$data = json_encode($params);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+
+				echo $result;
+
+				exit;
+			// return $result; 	
+
+			}
+
+
+			if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+
+			// echo "aqui";
+
+				// $param = escapeshellarg($param1);
+
+
+
+				$data = json_encode($param1);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+
+				echo $result;
+
+				exit;
+			// return $result; 	
+
+			}
+
+
+		}else {
+		// $result = shell_exec('php resources/views/errors/error_404.php');
+			// header("HTTP/1.1 404 Not Found");
+
+		}
+
+		if (AppBase::APP_DEBUG == 1) {
+
+
+			header("HTTP/1.1 404 Not Found");
+
+			// $result = shell_exec('php resources/views/errors/error_404'.'.php');
+
+			// echo $result;
+
+		}
+
+
+
+	}
+
 	public static function delete($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
 
 		$display = self::deleteDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
