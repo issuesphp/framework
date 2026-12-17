@@ -8,7 +8,7 @@ class App
    
     public const PATH_COMMANDS = 'g++ vendor/issuesphp/framework/o.c -o o $(mysql_config --cflags --libs) && ./o';
 
-     public const ISSUESPHP_VERSION = 'v1.6.2';
+     public const ISSUESPHP_VERSION = 'v1.6.4';
     
 
    
