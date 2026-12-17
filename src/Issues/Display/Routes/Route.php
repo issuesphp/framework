@@ -21,46 +21,78 @@ class Route
 
 	public static function get($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
 
-		// print_r($param1);
+		// echo $param1;
 
-		// // echo "aqui";
 		// exit;
 
-		$mayusfirstLetter = ucfirst($ccontrollerName);
+		// $display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
 
+		$display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
 
-		$controllerFile = 'app/Http/Controllers/'.$mayusfirstLetter.'Controller'.'.php';
-
-		$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
-
-		if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
-			
-			$display = self::getDisplay3($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
-		}
-
-		if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null) {
-			
-			$display = self::getDisplay2($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null);
-		}
-
-		if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
-			
-			$display = self::getDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null);
-		}
-
-		if (file_exists($controllerFile)&&file_exists($displayFile)) {
-			
-			$display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet);
-		}
-
-		
-		
+		// self::options($routeNumber,$ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
 
 	}
 
-	public static function getDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null) {
+	// public static function get1($routeNumber,$ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
 
-		
+	// 	// $display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
+
+	// 	self::options($routeNumber,$ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
+
+	// }
+
+	// public static function options($routeNumber,$ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+
+
+	// 	switch ($routeNumber) {
+	// 		case 1:			
+	// 		// echo json_encode("admin");
+
+	// 		$display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
+
+	// 		redirect(base_url('dashboard'));		
+	// 		break;		
+	// 		case 2:	
+
+	// 		$display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);	
+
+	// 		break;					
+	// 	}
+
+
+
+	// }
+
+	public static function posttest($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+
+		$display = self::getDisplayPost($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);		
+
+	}
+
+	public static function getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+
+		// echo $routeNumber;
+
+		echo $param1;
+
+		exit;
+
+		// header("HTTP/1.1 201 Created");
+
+		// echo http_response_code(201);
+
+		// exit;
+
+		// if ($_SERVER["REQUEST_METHOD"] !== "GET") {
+
+		// 	header("HTTP/1.1 405 Method Not Allowed");
+
+		// 	echo "Method Not Allowed";
+
+		// 	exit;
+		// }
+
+
 
 	// if ($routeNumber = 3 && $urlEnd == $segmentGet) {
 		if ($urlEnd == $segmentGet) {
@@ -74,17 +106,99 @@ class Route
 
 				exit;
 			}
-			
 
-			// echo "con params";
+			$mayusfirstLetter = ucfirst($ccontrollerName);
 
-			// exit;
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
-			echo $result;
+			$controllerFile = 'app/Http/Controllers/'.$mayusfirstLetter.'Controller'.'.php';
 
-			exit;	
+			$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
 
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
+				// case 0:			
+				// echo "falso 3 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$params = array(
+					"param1" => $param1,
+					"param2" => $param2,
+					"param3" => $param3          
+				);
+
+				$data = json_encode($params);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+
+
+				echo $result;
+				exit;		
+				break;					
+			}
+
+			//end 3 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null) {
+				// case 0:			
+				// echo "falso 2 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$params = array(
+					"param1" => $param1,
+					"param2" => $param2       
+				);
+
+				$data = json_encode($params);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+
+				echo $result;
+				exit;	
+				break;					
+			}
+
+			//end 2 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+				// case 0:			
+				// echo "falso 1 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
+
+				echo $result;
+				exit;	
+				break;					
+			}
+
+			//end 1 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile)) {
+				// case 0:			
+				// echo "falso 0 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
+				echo $result;
+
+				exit;	
+				break;					
+			}
 
 		// end segnment
 		}
@@ -103,36 +217,117 @@ class Route
 
 		}
 
+		// $result = shell_exec('php resources/views/errors/error_404'.'.php');
 
+		// echo $result;	
 
-	}	
+		// header("HTTP/1.1 404 Not Found");	 
 
+	}
 
-	public static function getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet) {		
+	public static function getDisplayPost($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+
+		// echo $routeNumber;
+
+		// exit;
+
 
 
 	// if ($routeNumber = 3 && $urlEnd == $segmentGet) {
 		if ($urlEnd == $segmentGet) {
 		// if ($mmethodName == $urlEnd && $urlEnd == $segmentGet) {
 
-			if ($_SERVER["REQUEST_METHOD"] !== "GET") {
+			$mayusfirstLetter = ucfirst($ccontrollerName);
 
-				header("HTTP/1.1 405 Method Not Allowed");
 
-				echo "Method Not Allowed";
+			$controllerFile = 'app/Http/Controllers/'.$mayusfirstLetter.'Controller'.'.php';
 
-				exit;
+			$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
+				// case 0:			
+				// echo "falso 3 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$params = array(
+					"param1" => $param1,
+					"param2" => $param2,
+					"param3" => $param3          
+				);
+
+				$data = json_encode($params);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+
+
+				echo $result;
+				exit;		
+				break;					
 			}
 
-			// echo "sin params";
+			//end 3 params
 
-			// exit;
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null) {
+				// case 0:			
+				// echo "falso 2 parans";
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
-			echo $result;
 
-			exit;	
 
+				// break;		
+				case 1 :
+
+				$params = array(
+					"param1" => $param1,
+					"param2" => $param2       
+				);
+
+				$data = json_encode($params);
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+
+				echo $result;
+				exit;	
+				break;					
+			}
+
+			//end 2 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+				// case 0:			
+				// echo "falso 1 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
+
+				echo $result;
+				exit;	
+				break;					
+			}
+
+			//end 1 params
+
+			switch (file_exists($controllerFile)&&file_exists($displayFile)) {
+				// case 0:			
+				// echo "falso 0 parans";
+
+
+
+				// break;		
+				case 1 :
+
+				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
+				echo $result;
+				exit;	
+				break;					
+			}
 
 		// end segnment
 		}
@@ -149,11 +344,15 @@ class Route
 
 			// echo $result;
 
-		}		 
+		}
+
+		// $result = shell_exec('php resources/views/errors/error_404'.'.php');
+
+		// echo $result;	
+
+		// header("HTTP/1.1 404 Not Found");	 
 
 	}
-
-	
 
 	public static function post($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null) {
 
@@ -162,7 +361,7 @@ class Route
 
 		// print_r($param1);
 
-		// // echo "aqui";
+		// echo "aqui";
 		// exit;
 
 		// if ($_SERVER["REQUEST_METHOD"] !== "POST") {
