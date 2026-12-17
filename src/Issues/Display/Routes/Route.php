@@ -21,6 +21,12 @@ class Route
 
 	public static function get($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
 
+		// echo $param1;
+
+		// exit;
+
+		// $display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
+
 		$display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
 
 		// self::options($routeNumber,$ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
@@ -67,7 +73,9 @@ class Route
 
 		// echo $routeNumber;
 
-		// exit;
+		echo $param1;
+
+		exit;
 
 		// header("HTTP/1.1 201 Created");
 
