@@ -179,6 +179,8 @@ class Route
 				exit;
 			}
 
+			header("HTTP/1.1 200 OK");
+
 			// echo $param1;
 			
 
@@ -186,7 +188,9 @@ class Route
 
 			// exit;
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
+			$data = json_encode($param1);
+
+			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);				
 
 			echo $result;
 			exit;		
@@ -419,12 +423,12 @@ class Route
 
 	public static function delete($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
 
-		$display = self::deleteDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
+		$display = self::deleteDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1);
 		
 
 	}
 
-	public static function deleteDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+	public static function deleteDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1) {
 
 		
 
