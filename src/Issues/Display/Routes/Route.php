@@ -419,12 +419,12 @@ class Route
 
 	public static function delete($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
 
-		$display = self::deleteDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null);
+		$display = self::deleteDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1);
 		
 
 	}
 
-	public static function deleteDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
+	public static function deleteDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1) {
 
 		
 

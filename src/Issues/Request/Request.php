@@ -40,6 +40,32 @@ class Request
 		return null;
 	}
 
+	public static function getRawInput($key = null) {
+
+		$metodo = $_SERVER['REQUEST_METHOD'];
+
+		if($metodo == "PUT") {
+
+			$request_body = file_get_contents("php://input");
+
+			// $data = array();
+
+			$data = json_decode($request_body, true);
+
+			parse_str($request_body, $data);
+
+			// var_dump($data['role_id']);
+
+			// var_dump($request_body);
+
+			// var_dump($x);
+
+			return $data[$key];
+		}
+
+		return null;
+	}
+
 
 
 }
