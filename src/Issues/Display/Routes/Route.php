@@ -179,6 +179,8 @@ class Route
 				exit;
 			}
 
+			header("HTTP/1.1 200 OK");
+
 			// echo $param1;
 			
 
@@ -186,7 +188,9 @@ class Route
 
 			// exit;
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
+			$data = json_encode($param1);
+
+			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);				
 
 			echo $result;
 			exit;		
