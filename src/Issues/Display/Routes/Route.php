@@ -20,24 +20,24 @@ class Route
 
 		$controllerFile = 'app/Http/Controllers/'.$mayusfirstLetter.'Controller'.'.php';
 
-		$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
+		// $displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
 
-		if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
+		if (file_exists($controllerFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
 			
 			$display = self::getDisplay3($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1,$param2,$param3);
 		}
 
-		if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null) {
+		if (file_exists($controllerFile) && $param1 !=null && $param2 !=null) {
 			
 			$display = self::getDisplay2($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1,$param2);
 		}
 
-		if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+		if (file_exists($controllerFile) && $param1 !=null) {
 			
 			$display = self::getDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1);
 		}
 
-		if (file_exists($controllerFile)&&file_exists($displayFile)) {
+		if (file_exists($controllerFile)) {
 			
 			$display = self::getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet);
 		}
@@ -68,18 +68,30 @@ class Route
 				exit;
 			}
 
-			$params = array(
-				"param1" => $param1,
-				"param2" => $param2,
-				"param3" => $param3         
-			);
+			$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
 
-			$data = json_encode($params);
+// Instancias exactamente como querías, pasando el parámetro
+			$welcome = new $rutaControlador();
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+// Llamas al método index()
+			// $welcome->index();
 
-			echo $result;
-			exit;	
+			$welcome->$mmethodName($param1,$param2,$param3);
+
+			exit;
+
+			// $params = array(
+			// 	"param1" => $param1,
+			// 	"param2" => $param2,
+			// 	"param3" => $param3         
+			// );
+
+			// $data = json_encode($params);
+
+			// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+
+			// echo $result;
+			// exit;	
 
 
 		// end segnment
@@ -124,17 +136,29 @@ class Route
 				exit;
 			}
 
-			$params = array(
-				"param1" => $param1,
-				"param2" => $param2       
-			);
+			$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
 
-			$data = json_encode($params);
+// Instancias exactamente como querías, pasando el parámetro
+			$welcome = new $rutaControlador();
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+// Llamas al método index()
+			// $welcome->index();
 
-			echo $result;
+			$welcome->$mmethodName($param1,$param2);
+
 			exit;	
+
+			// $params = array(
+			// 	"param1" => $param1,
+			// 	"param2" => $param2       
+			// );
+
+			// $data = json_encode($params);
+
+			// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+
+			// echo $result;
+			// exit;	
 
 
 		// end segnment
@@ -188,12 +212,24 @@ class Route
 
 			// exit;
 
-			$data = json_encode($param1);
+			// $p1 = json_encode($param1);
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);				
+			$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
 
-			echo $result;
-			exit;		
+// Instancias exactamente como querías, pasando el parámetro
+			$welcome = new $rutaControlador();
+
+// Llamas al método index()
+			// $welcome->index();
+
+			$welcome->$mmethodName($param1);
+
+			exit;	
+
+			// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);				
+
+			// echo $result;
+			// exit;		
 
 
 		// end segnment
@@ -267,7 +303,9 @@ class Route
 // Llamas al método index()
 			// $welcome->index();
 
-			echo $welcome->index();
+			// $mmethodName = 'index';
+
+			$welcome->$mmethodName();
 
 			exit;	
 
@@ -337,20 +375,32 @@ class Route
 
 
 
-			$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';
+			// $displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';
 
 
-			if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+			if (file_exists($controllerFile) && $param1 !=null) {
 
 			// echo "aqui";
 
 				// $param = escapeshellarg($param1);
 
-				$data = json_encode($param1);
+				// $data = json_encode($param1);
 
-				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+				// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
 
-				echo $result;
+				// echo $result;
+
+				// exit;
+
+				$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
+
+// Instancias exactamente como querías, pasando el parámetro
+				$welcome = new $rutaControlador();
+
+// Llamas al método index()
+			// $welcome->index();
+
+				$welcome->$mmethodName($param1);
 
 				exit;
 			// return $result; 	
@@ -404,25 +454,37 @@ class Route
 
 
 
-			$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';
+			// $displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';
 
 
 
-			if (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+			if (file_exists($controllerFile) && $param1 !=null) {
 
 			// echo "aqui";
 
 				// $param = escapeshellarg($param1);
 
+				$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
 
+// Instancias exactamente como querías, pasando el parámetro
+				$welcome = new $rutaControlador();
 
-				$data = json_encode($param1);
+// Llamas al método index()
+			// $welcome->index();
 
-				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
-
-				echo $result;
+				$welcome->$mmethodName($param1);
 
 				exit;
+
+
+
+				// $data = json_encode($param1);
+
+				// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+
+				// echo $result;
+
+				// exit;
 			// return $result; 	
 
 			}
@@ -480,9 +542,9 @@ class Route
 
 			$controllerFile = 'app/Http/Controllers/'.$mayusfirstLetter.'Controller'.'.php';
 
-			$displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
+			// $displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';	
 
-			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
+			switch (file_exists($controllerFile) && $param1 !=null && $param2 !=null && $param3 !=null) {
 				// case 0:			
 				// echo "falso 3 parans";
 
@@ -491,25 +553,37 @@ class Route
 				// break;		
 				case 1 :
 
-				$params = array(
-					"param1" => $param1,
-					"param2" => $param2,
-					"param3" => $param3          
-				);
+				// $params = array(
+				// 	"param1" => $param1,
+				// 	"param2" => $param2,
+				// 	"param3" => $param3          
+				// );
 
-				$data = json_encode($params);
+				// $data = json_encode($params);
 
-				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
+				// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);
 
 
-				echo $result;
+				// echo $result;
+				// exit;
+
+				$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
+
+// Instancias exactamente como querías, pasando el parámetro
+				$welcome = new $rutaControlador();
+
+// Llamas al método index()
+			// $welcome->index();
+
+				$welcome->$mmethodName($param1,$param2,$param3);
+
 				exit;		
 				break;					
 			}
 
 			//end 3 params
 
-			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null && $param2 !=null) {
+			switch (file_exists($controllerFile) && $param1 !=null && $param2 !=null) {
 				// case 0:			
 				// echo "falso 2 parans";
 
@@ -518,23 +592,35 @@ class Route
 				// break;		
 				case 1 :
 
-				$params = array(
-					"param1" => $param1,
-					"param2" => $param2       
-				);
+				// $params = array(
+				// 	"param1" => $param1,
+				// 	"param2" => $param2       
+				// );
 
-				$data = json_encode($params);
+				// $data = json_encode($params);
 
-				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
+				// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$data);	
 
-				echo $result;
-				exit;	
+				// echo $result;
+				// exit;	
+
+				$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
+
+// Instancias exactamente como querías, pasando el parámetro
+				$welcome = new $rutaControlador();
+
+// Llamas al método index()
+			// $welcome->index();
+
+				$welcome->$mmethodName($param1,$param2);
+
+				exit;
 				break;					
 			}
 
 			//end 2 params
 
-			switch (file_exists($controllerFile)&&file_exists($displayFile) && $param1 !=null) {
+			switch (file_exists($controllerFile) && $param1 !=null) {
 				// case 0:			
 				// echo "falso 1 parans";
 
@@ -543,9 +629,21 @@ class Route
 				// break;		
 				case 1 :
 
-				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
+				// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php param1='.$param1);				
 
-				echo $result;
+				// echo $result;
+				// exit;
+
+				$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
+
+// Instancias exactamente como querías, pasando el parámetro
+				$welcome = new $rutaControlador();
+
+// Llamas al método index()
+			// $welcome->index();
+
+				$welcome->$mmethodName($param1);
+
 				exit;	
 				break;					
 			}
