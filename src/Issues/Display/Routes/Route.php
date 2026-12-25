@@ -219,7 +219,9 @@ class Route
 
 
 	public static function getDisplay($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet) {		
+		// echo "aqui";
 
+		// exit;
 
 	// if ($routeNumber = 3 && $urlEnd == $segmentGet) {
 		if ($urlEnd == $segmentGet) {
@@ -238,8 +240,34 @@ class Route
 
 			// exit;
 
-			$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
-			echo $result;
+			// $result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
+			// echo $result;
+
+
+			// $welcome = new \App\Http\Controllers\WelcomeController();
+
+			// $welcome = new "\\App\\Http\\Controllers\\" . $ccontrollerName . "Controller";
+
+			// // $welcome = new \App\Http\Controllers\.$ccontrollerName.Controller();			
+
+			// // echo $welcome->index();
+
+			// $welcome = new \App\Http\Controllers\WelcomeController();
+
+			// $welcome->index();
+
+			// print_r($welcome->index());
+
+			// Concatenas el namespace con tu variable
+			$rutaControlador = "\\App\\Http\\Controllers\\" . ucfirst($ccontrollerName) . "Controller";
+
+// Instancias exactamente como querías, pasando el parámetro
+			$welcome = new $rutaControlador();
+
+// Llamas al método index()
+			// $welcome->index();
+
+			echo $welcome->index();
 
 			exit;	
 
