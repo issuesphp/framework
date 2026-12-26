@@ -378,7 +378,18 @@ class Route
 			// $displayFile = 'app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php';
 
 
-			if (file_exists($controllerFile) && $param1 !=null) {
+			// if (file_exists($controllerFile) && $param1 !=null) {
+			if (file_exists($controllerFile)) {
+
+		// 		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+		// 			foreach ($_POST as $clave => $valor) {
+        // // $clave contiene el atributo 'name' del input
+        // // $valor contiene lo que el usuario escribió o seleccionó
+		// 				echo "Campo: " . htmlspecialchars($clave) . " - Valor: " . htmlspecialchars($valor) . "<br>";
+		// 			}
+		// 		}
+
+		// 		exit;
 
 			// echo "aqui";
 
@@ -400,7 +411,9 @@ class Route
 // Llamas al método index()
 			// $welcome->index();
 
-				$welcome->$mmethodName($param1);
+				$welcome->$mmethodName();
+
+					// $welcome->$mmethodName($param1);
 
 				exit;
 			// return $result; 	
@@ -514,13 +527,13 @@ class Route
 	public static function delete($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1 = null,$param2 = null,$param3 = null) {
 
 		$display = self::deleteDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1);
-		
+
 
 	}
 
 	public static function deleteDisplay1($ccontrollerName , $mmethodName, $urlEnd ,$segmentGet,$param1) {
 
-		
+
 
 	// if ($routeNumber = 3 && $urlEnd == $segmentGet) {
 		if ($urlEnd == $segmentGet) {
@@ -673,7 +686,7 @@ class Route
 		// $result = shell_exec('php resources/views/errors/error_404'.$fileName.'.php');
 
 		if (AppBase::APP_DEBUG == 1) {
-			
+
 
 			header("HTTP/1.1 404 Not Found");
 
