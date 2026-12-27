@@ -242,7 +242,7 @@ class IpModel implements ConnectionInterface
 			break;
 
 			case 3:	
-		
+
 			$sql = "INSERT INTO " . $tableName . " (" . $arrKeys[0] . ", " . $arrKeys[1] . ", " . $arrKeys[2] . ") 
 			VALUES (?, ?, ?)";
 
@@ -455,7 +455,9 @@ class IpModel implements ConnectionInterface
 			email varchar(255),
 			username varchar(255),
 			password varchar(255),
-			role_id integer
+			role_id integer,
+			token_hash varchar(255),
+			expire_in date 
 		)";
 
 		// $sql = "CREATE TABLE if not exists ".$tableName."(
