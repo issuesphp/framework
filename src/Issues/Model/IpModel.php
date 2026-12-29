@@ -451,9 +451,9 @@ class IpModel implements ConnectionInterface
 			// if (self::verifyHashToken($access_token,$row->token_hash)) {
 
 
-				
+
 			// 	return $access_token;				
-				
+
 
 
 
@@ -475,6 +475,75 @@ class IpModel implements ConnectionInterface
 		return password_verify($accesstoken,$tokenhash);
 
 		// return hash_equals($accesstoken, $tokenhash);
+
+	}
+
+	public static function validUserToken($tableName,$token_hash,$dbNumber = null)
+	{ 
+
+		// print_r($token_hash);
+
+		// exit;
+
+		
+
+		// $conn = IpModel::getConnection();
+
+		$conn = self::getConnection($dbNumber);
+
+		// $sql = "SELECT * FROM users";
+		// $sql = "SELECT password FROM USERS"." WHERE email=".$email;
+		$sql = "SELECT token_hash FROM ".$tableName." WHERE token_hash=:token_hash  LIMIT 1";
+		// $sql = "SELECT * FROM ".$tableName." WHERE email=".$email;
+		$result = $conn->prepare($sql);
+		
+		$result->execute(['token_hash' => $token_hash]);
+
+		// $result = $conn->query($sql);
+
+		// $result = mysqli_query($this->conn, $sql);
+
+		if ($result->rowCount() > 0) {
+
+			// $row = $result->fetch();
+
+			$row = $result->fetch(\PDO::FETCH_OBJ);
+
+			// return $row;
+
+			return $row->token_hash;
+
+			// return $access_token;
+
+			// return $row->password;
+
+			// return $this->verifyHash($password,$row->password);
+
+			// return self::verifyHash($password,$row->password);
+
+			return hash_equals($token_hash,$row->token_hash);
+
+			// return self::verifyHashToken($access_token,$row->token_hash);
+
+			// if (self::verifyHashToken($access_token,$row->token_hash)) {
+
+
+
+			// 	return $access_token;				
+
+
+
+
+
+			// }
+
+		} else {
+
+			// echo "0 results";
+			
+		}
+
+
 
 	}
 
