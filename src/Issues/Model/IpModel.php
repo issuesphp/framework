@@ -444,9 +444,9 @@ class IpModel implements ConnectionInterface
 
 			// return self::verifyHash($password,$row->password);
 
-			return hash_equals($access_token,$access_token);
+			// return hash_equals($access_token,$access_token);
 
-			// return self::verifyHashToken($access_token,$row->token_hash);
+			return self::verifyHashToken($access_token,$row->token_hash);
 
 			// if (self::verifyHashToken($access_token,$row->token_hash)) {
 
@@ -472,9 +472,9 @@ class IpModel implements ConnectionInterface
 
 	public static function verifyHashToken($accesstoken,$tokenhash)
 	{
-		// return password_verify($password,$hash);
+		return password_verify($accesstoken,$tokenhash);
 
-		return hash_equals($accesstoken, $tokenhash);
+		// return hash_equals($accesstoken, $tokenhash);
 
 	}
 
