@@ -2,19 +2,21 @@
 
 namespace Issues\Http;
 
+use App\Models\Security;
+
 use DateTimeImmutable;
 
 
 class Http  
 {
 
-	// public static function conflict($msg) {
+	public static function ok($msg) {
 
-	// 	header("HTTP/1.1 409 Conflict");
+		header("HTTP/1.1 200 OK");
 
-	// 	echo $msg;
+		echo $msg;
 
-	// }	 
+	}	 
 
 	
 	public static function conflict($msg) {
@@ -40,9 +42,11 @@ class Http
 		$token = bin2hex(random_bytes(32));
 
 // Guarda solo el hash en BD (nunca el token en texto plano)
-		// $tokenHash = hash('sha256', $token);
+		$tokenHash = hash('sha256', $token);
 
-		$tokenHash = password_hash($token,PASSWORD_BCRYPT);
+		// $tokenHash = password_hash($token,PASSWORD_BCRYPT);
+
+		// $tokenHash = hash_hmac('sha256', $token, $secret);
 
 		$expiresAt = (new DateTimeImmutable('+1 hour'))->format('Y-m-d H:i:s');
 
@@ -66,6 +70,67 @@ class Http
 		return $data;
 
 	}
+
+	public static function validBearerToken() {
+
+		$headers = function_exists('getallheaders') ? getallheaders() : [];
+		$authHeader = $headers['Authorization']
+		?? $headers['authorization']
+		?? $_SERVER['HTTP_AUTHORIZATION']
+		?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION']
+		?? '';
+
+		// print_r($headers);
+
+		// print_r($headers['Authorization']);
+
+		// print_r($_SERVER['HTTP_AUTHORIZATION']);
+
+		if (preg_match('/^Bearer\s+(\S+)$/i', $authHeader, $matches)) {
+			// return $matches[1];
+
+			// print_r($matches[1]);
+
+			// exit;
+
+			// $token = bin2hex(random_bytes(32));
+
+			// $hashtoken = password_hash($matches[1],PASSWORD_BCRYPT);
+
+			$security = new Security();
+
+			$tokenHash = hash('sha256', $matches[1]);
+
+			// $usertoken = $security->checkBearerToken('users',$matches[1]);
+
+			$usertoken = $security->checkBearerToken('users',$tokenHash);
+
+			// $usertoken = $security->checkBearerToken('users',$hashtoken);
+
+			// $usertoken = $security->validUserToken('users',$hashtoken);
+
+			// print_r($usertoken);
+
+			// exit;
+
+			if ($usertoken) {
+
+				// return $usertoken; 
+
+				// echo "ok";
+
+				http_response_code(200);
+
+				return true;
+				
+			}
+		}
+
+		http_response_code(401);
+		echo json_encode(['error' => 'Token not Found']);
+		exit;
+
+	}	
 
 	public static function getBearerToken1(): ?string
 	{
