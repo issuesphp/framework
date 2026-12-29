@@ -99,7 +99,11 @@ class Http
 
 			$security = new Security();
 
-			$usertoken = $security->checkBearerToken('users',$matches[1]);
+			$tokenHash = hash('sha256', $matches[1]);
+
+			// $usertoken = $security->checkBearerToken('users',$matches[1]);
+
+			$usertoken = $security->checkBearerToken('users',$tokenHash);
 
 			// $usertoken = $security->checkBearerToken('users',$hashtoken);
 
