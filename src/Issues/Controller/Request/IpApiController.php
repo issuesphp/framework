@@ -17,7 +17,9 @@ class IpApiController
 
 
 	public function json($result)
-	{   
+	{ 
+
+		header('Content-type: application/json; charset=utf-8');  
 
 		echo json_encode($result); 
 

@@ -7,7 +7,6 @@
 **A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration - Made in Venezuela**
 
 <p align="center">
-<a href="https://github.com/issuesphp/framework/actions"><img src="https://github.com/laravel/framework/actions/workflows/tests.yml/badge.svg" alt="Build Status"></a>
 <a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/dt/issuesphp/framework" alt="Total Downloads"></a>
 <a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/v/issuesphp/framework" alt="Latest Stable Version"></a>
 <a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/l/issuesphp/framework" alt="License"></a>
@@ -39,6 +38,14 @@ php issues.php
 Open `http://localhost/nameapp` in your browser or start testing your endpoints right away.
 
 ---
+
+## Examples
+
+- [FULL TUTORIAL](https://www.udemy.com/course/desarrollo-web-fullstack-con-issuesphp-de-cero-a-experto/?couponCode=F9B7BEE381877C1CAF2E)
+- [YOUTUBE TUTORIAL](https://www.youtube.com/watch?v=CIk4tkEwZN0)
+- [API REST](https://github.com/issuesphp/issuesphp_apirest)
+- [SERVICES](https://github.com/issuesphp/issuesphp_gisem)
+- [CRUD](https://github.com/issuesphp/issuesphp_crud)
 
 ## 🚀 Simple & Expressive Routing
 

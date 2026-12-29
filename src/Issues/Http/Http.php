@@ -6,7 +6,15 @@ use DateTimeImmutable;
 
 
 class Http  
-{	 
+{
+
+	// public static function conflict($msg) {
+
+	// 	header("HTTP/1.1 409 Conflict");
+
+	// 	echo $msg;
+
+	// }	 
 
 	
 	public static function conflict($msg) {
@@ -32,7 +40,10 @@ class Http
 		$token = bin2hex(random_bytes(32));
 
 // Guarda solo el hash en BD (nunca el token en texto plano)
-		$tokenHash = hash('sha256', $token);
+		// $tokenHash = hash('sha256', $token);
+
+		$tokenHash = password_hash($token,PASSWORD_BCRYPT);
+
 		$expiresAt = (new DateTimeImmutable('+1 hour'))->format('Y-m-d H:i:s');
 
 // Ejemplo de respuesta al login
