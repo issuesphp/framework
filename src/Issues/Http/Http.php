@@ -10,28 +10,39 @@ use DateTimeImmutable;
 class Http  
 {
 
-	public static function ok($msg) {
+	public static function ok($msg = null) {
 
 		header("HTTP/1.1 200 OK");
 
-		echo $msg;
+		if ($msg) {
+
+			echo $msg;
+		}
+
+		
 
 	}	 
 
 	
-	public static function conflict($msg) {
+	public static function conflict($msg = null) {
 
 		header("HTTP/1.1 409 Conflict");
 
-		echo $msg;
+		if ($msg) {
+
+			echo $msg;
+		}
 
 	}
 
-	public static function unauthorized($msg) {
+	public static function unauthorized($msg = null) {
 
 		header("HTTP/1.1 401 Unauthorized");
 
-		echo $msg;
+		if ($msg) {
+
+			echo $msg;
+		}
 
 	}
 

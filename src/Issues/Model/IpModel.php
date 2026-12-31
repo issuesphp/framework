@@ -52,7 +52,9 @@ class IpModel implements ConnectionInterface
 
 			// $row = $result->setFetchMode(PDO::FETCH_NUM);
 
-			$row = $result->fetchAll();
+			// $row = $result->fetchAll();
+
+			$row = $result->fetchAll(PDO::FETCH_ASSOC);
 
 			// return $result->setFetchMode(PDO::FETCH_NUM);
 
