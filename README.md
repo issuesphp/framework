@@ -1,4 +1,19 @@
-<p align="center"><a href="https://issuesphpframework.online/" target="_blank"><img src="https://issuesphpframework.online/public/images/issuesphp_framework_php.png" ></a></p>
+<p align="center"><a href="https://es.fiverr.com/jon_castroweb/solve-any-problem-on-your-wordpress-shopify-website" target="_blank"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcBU3VnE-rXNhzzOWyeuCr9c3xaVJALX3oxHxj2Txz3Awc3WPCKhiVT3FElkQvAUEV-o50vz_M0HEYwJrDPlOsrcPW9qNgdh9Rds0OJc4pnoK6ZTSxz45BvaaK9FtHmdrTVUUDIEKlPLeHaFZia5A_63HSXOqMhiBxVSg8xtwUZK8rrHMvhrqzSDWeydFG/s1600/issuesphp.png" ></a></p>
+
+<p align="center">High-performance long-living full-stack PHP framework</p>
+
+<div align="center">
+
+[![Documentation](https://img.shields.io/badge/Documentation-blue?style=for-the-badge&logo=gitbook&logoColor=white)](https://issuesphp.blogspot.com/p/issuesphp.html)
+[![Sponsor](https://img.shields.io/static/v1?style=for-the-badge&label=&message=Sponsor&logo=githubsponsors&logoColor=white&color=%23EA4AAA)](https://www.paypal.com/paypalme/programadorjonathan)
+
+
+<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/dt/issuesphp/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/v/issuesphp/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/l/issuesphp/framework" alt="License"></a>
+[![Discord](https://img.shields.io/badge/discord-chat-magenta.svg)](https://discord.gg/ip)
+
+</div>
 
 # IssuesPHP 🚀
 
@@ -6,11 +21,7 @@
 
 **A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration - Made in Venezuela**
 
-<p align="center">
-<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/dt/issuesphp/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/v/issuesphp/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/l/issuesphp/framework" alt="License"></a>
-</p>
+
 
 ---
 
@@ -34,16 +45,24 @@ composer create-project issuesphp/issuesphp nameapp
 cd nameapp
 php issues.php
 ```
+Connect the database and run the migrations in the `app/Config/Database.php` file.
+
+```bash
+issuesphp:make:auth
+```
+
+In the `bootstrap/app.php` file, select the project type as either web or api.
+
+```bash
+$projectType='web';
+```
 
 Open `http://localhost/nameapp` in your browser or start testing your endpoints right away.
 
 ---
 
-## Examples
+## Projects Examples
 
-- [Support](https://es.fiverr.com/jon_castroweb/solve-any-problem-on-your-wordpress-shopify-website)
-- [FULL TUTORIAL](https://www.udemy.com/course/desarrollo-web-fullstack-con-issuesphp-de-cero-a-experto/?couponCode=F9B7BEE381877C1CAF2E)
-- [YOUTUBE TUTORIAL](https://www.youtube.com/watch?v=CIk4tkEwZN0)
 - [API REST](https://github.com/issuesphp/issuesphp_apirest)
 - [CRUD](https://github.com/issuesphp/issuesphp_crud)
 

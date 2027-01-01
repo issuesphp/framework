@@ -38,12 +38,14 @@ public function outputDump($result)
 }
 
 public function json($result)
-{   
+{ 
+  
 
- echo json_encode($result); 
+  header('Content-type: application/json; charset=utf-8');
+
+  echo json_encode($result);  
 
 }
-
   // public function view($fileName,array $params = null)
 public function view($fileName, $params = null)
 {
