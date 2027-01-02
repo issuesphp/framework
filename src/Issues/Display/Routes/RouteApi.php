@@ -843,21 +843,21 @@ class RouteApi
 
 			//end 1 params
 
-			switch (file_exists($controllerFile)&&file_exists($displayFile)) {
-				// case 0:			
-				// echo "falso 0 parans";
+			// switch (file_exists($controllerFile)&&file_exists($displayFile)) {
+			// 	// case 0:			
+			// 	// echo "falso 0 parans";
 
 
 
-				// break;		
-				case 1 :
+			// 	// break;		
+			// 	case 1 :
 
-				$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
-				echo $result;
+			// 	$result = shell_exec('php app/Http/Displays/'.$ccontrollerName.'/'.$mmethodName.'.php');
+			// 	echo $result;
 
-				exit;	
-				break;					
-			}
+			// 	exit;	
+			// 	break;					
+			// }
 
 		// end segnment
 		}
